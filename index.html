@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KennFlow - Learn Accounting & Manage Finances</title>
+    <link rel="stylesheet" href="style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+    <div class="screen-container">
+        <!-- WELCOME SCREEN -->
+        <div class="screen active" id="welcome-screen">
+            <div class="logo">
+                <i class="fas fa-coins"></i>
+                <h1>KennFlow</h1>
+            </div>
+            <p class="tagline">Master your money. One concept at a time.</p>
+            <button class="btn" onclick="navigateTo('menu-screen')">Get Started</button>
+        </div>
+
+        <!-- MAIN MENU -->
+        <div class="screen" id="menu-screen">
+            <div class="header">
+                <h2>Main Menu</h2>
+                <button class="back-btn" onclick="navigateTo('welcome-screen')">← Back</button>
+            </div>
+            <div class="menu-grid">
+                <div class="menu-item" onclick="navigateTo('flashcards-screen')">
+                    <i class="fas fa-clipboard-list"></i>
+                    <h3>Flashcards</h3>
+                </div>
+                <div class="menu-item" onclick="navigateTo('quiz-screen')">
+                    <i class="fas fa-question-circle"></i>
+                    <h3>Quizzes</h3>
+                </div>
+                <div class="menu-item" onclick="navigateTo('budget-screen')">
+                    <i class="fas fa-chart-pie"></i>
+                    <h3>Budget Tracker</h3>
+                </div>
+                <div class="menu-item" onclick="navigateTo('savings-screen')">
+                    <i class="fas fa-piggy-bank"></i>
+                    <h3>Savings Goal</h3>
+                </div>
+                <div class="menu-item" onclick="navigateTo('tips-screen')">
+                    <i class="fas fa-lightbulb"></i>
+                    <h3>Tips & Facts</h3>
+                </div>
+                <div class="menu-item" onclick="navigateTo('profile-screen')">
+                    <i class="fas fa-user"></i>
+                    <h3>My Progress</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- FLASHCARDS -->
+        <div class="screen" id="flashcards-screen">
+            <div class="header">
+                <h2>Flashcards</h2>
+                <button class="back-btn" onclick="navigateTo('menu-screen')">← Back</button>
+            </div>
+            <div class="flashcard-container">
+                <div class="flashcard" onclick="flipCard(this)">
+                <div class="flashcard-inner">
+                    <div class="front">
+                        <h3>What is an Asset?</h3>
+                    </div>
+                    <div class="back">
+                        <p>Resource with economic value that an individual owns or controls with expectation of future benefit.</p>
+                        <small>Example: Cash, Property, Equipment</small>
+                    </div>
+                </div>
+            </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                    <div class="front">
+                        <h3>What is a Liability?</h3>
+                    </div>
+                    <div class="back">
+                        <p>A financial obligation or debt that a company or person owes.</p>
+                        <small>Example: Loans, Mortgages, Credit Card Debt</small>
+                    </div>
+                </div>
+               </div> 
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                    <div class="front">
+                        <h3>What is Equity?</h3>
+                    </div>
+                    <div class="back">
+                        <p>Owner’s claim after liabilities are subtracted from assets. Also called Net Worth.</p>
+                        <small>Formula: Assets - Liabilities = Equity</small>
+                    </div>
+                </div>
+            </div> 
+         </div>
+     </div>
+
+        <!-- QUIZZES -->
+        <div class="screen" id="quiz-screen">
+            <div class="header">
+                <h2>Quiz Time!</h2>
+                <button class="back-btn" onclick="navigateTo('menu-screen')">← Back</button>
+            </div>
+            <div class="quiz-container">
+                <div class="quiz-question">
+                    <h3>1. Which of these is NOT an asset?</h3>
+                    <div class="options">
+                        <label><input type="radio" name="q1" value="A"> Car</label>
+                        <label><input type="radio" name="q1" value="B"> Student Loan</label>
+                        <label><input type="radio" name="q1" value="C"> Savings Account</label>
+                        <label><input type="radio" name="q1" value="D"> Laptop</label>
+                    </div>
+                    <button class="btn small-btn" onclick="checkAnswer('q1', 'B')">Submit</button>
+                    <div class="result" id="result-q1"></div>
+                </div>
+                <div class="quiz-question">
+                    <h3>2. What does ROI stand for?</h3>
+                    <div class="options">
+                        <label><input type="radio" name="q2" value="A"> Return on Investment</label>
+                        <label><input type="radio" name="q2" value="B"> Rate of Interest</label>
+                        <label><input type="radio" name="q2" value="C"> Revenue over Income</label>
+                        <label><input type="radio" name="q2" value="D"> Risk of Inflation</label>
+                    </div>
+                    <button class="btn small-btn" onclick="checkAnswer('q2', 'A')">Submit</button>
+                    <div class="result" id="result-q2"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BUDGET TRACKER -->
+        <div class="screen" id="budget-screen">
+            <div class="header">
+                <h2>Budget Tracker</h2>
+                <button class="back-btn" onclick="navigateTo('menu-screen')">← Back</button>
+            </div>
+            <div class="budget-form">
+                <label for="income">Monthly Income</label>
+                <input type="number" id="income" placeholder="₱15,000" />
+                <label for="expense">Monthly Expenses</label>
+                <input type="number" id="expense" placeholder="₱2,000" />
+                <button class="btn" onclick="updateBudget()">Update Summary</button>
+            </div>
+            <div class="budget-summary">
+                <h3>Summary</h3>
+                <p><strong>Income:</strong> ₱<span id="display-income">0</span></p>
+                <p><strong>Expenses:</strong> ₱<span id="display-expense">0</span></p>
+                <p><strong>Savings:</strong> ₱<span id="display-savings">0</span></p>
+                <div class="chart">
+                    <div class="bar income-bar" style="height: 0%;"></div>
+                    <div class="bar expense-bar" style="height: 0%;"></div>
+                </div>
+                <p class="savings-ratio" id="savings-ratio">Savings Ratio: 0%</p>
+            </div>
+        </div>
+
+        <!-- SAVINGS GOAL -->
+        <div class="screen" id="savings-screen">
+            <div class="header">
+                <h2>Savings Goal Tracker</h2>
+                <button class="back-btn" onclick="navigateTo('menu-screen')">← Back</button>
+            </div>
+            <div class="goal-form">
+                <label for="goal-name">Goal Name</label>
+                <input type="text" id="goal-name" placeholder="e.g., Vacation" />
+                <label for="goal-target">Target Amount</label>
+                <input type="number" id="goal-target" placeholder="₱50,000" />
+                <label for="goal-saved">Amount Saved</label>
+                <input type="number" id="goal-saved" placeholder="₱10,000" />
+                <button class="btn" onclick="updateGoal()">Update Progress</button>
+            </div>
+            <div class="goal-progress">
+                <h3 id="goal-title">Your Goal</h3>
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill" style="width: 0%;"></div>
+                    </div>
+                    <p id="progress-text">0% Complete</p>
+                </div>
+                <div class="badges" id="badges-container"></div>
+            </div>
+        </div>
+
+        <!-- TIPS & FACTS -->
+        <div class="screen" id="tips-screen">
+            <div class="header">
+                <h2>Tips & Facts</h2>
+                <button class="back-btn" onclick="navigateTo('menu-screen')">← Back</button>
+            </div>
+            <div class="tips-container">
+                <div class="tip-card">
+                    <i class="fas fa-lightbulb"></i>
+                    <h3>Did You Know?</h3>
+                    <p>The 50/30/20 rule: 50% needs, 30% wants, 20% savings.</p>
+                </div>
+                <div class="tip-card">
+                    <i class="fas fa-lightbulb"></i>
+                    <h3>Pro Tip</h3>
+                    <p>Automate savings — pay yourself first before spending.</p>
+                </div>
+                <div class="tip-card">
+                    <i class="fas fa-lightbulb"></i>
+                    <h3>Fun Fact</h3>
+                    <p>Compound interest is called the 8th wonder of the world!</p>
+                </div>
+                <button class="btn" onclick="showRandomTip()">Show Another Tip</button>
+            </div>
+        </div>
+
+        <!-- PROFILE SCREEN -->
+        <div class="screen" id="profile-screen">
+            <div class="header">
+                <h2>Your Progress</h2>
+                <button class="back-btn" onclick="navigateTo('menu-screen')">← Back</button>
+            </div>
+            <div class="profile-summary">
+                <div class="avatar">
+    <img src="ken.jpg" alt="User Avatar" class="avatar-img">
+              <br>User:<br/><h3> Kenn San</h3>
+</div>
+
+                <div class="stats">
+                    <div class="stat">
+                        <h4>Flashcards Mastered</h4>
+                        <p id="flashcards-mastered">0/3</p>
+                    </div>
+                    <div class="stat">
+                        <h4>Quiz Score</h4>
+                        <p id="quiz-score">0/2</p>
+                    </div>
+                    <div class="stat">
+                        <h4>Savings Goal</h4>
+                        <p id="savings-status">Not Set</p>
+                    </div>
+                </div>
+                <div class="achievements">
+                    <h3>Achievements</h3>
+                    <div id="achievements-list">
+                        <p>🎯 Complete 3 flashcards</p>
+                        <p>🧠 Score 100% on a quiz</p>
+                        <p>💰 Save 20% of income</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

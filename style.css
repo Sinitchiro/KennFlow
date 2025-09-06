@@ -1,0 +1,349 @@
+/* GENERAL STYLING */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: #f4f7fb;
+  color: #333;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.screen-container {
+  width: 100%;
+  max-width: 420px;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  overflow: hidden;
+}
+
+.screen {
+  display: none;
+  padding: 20px;
+}
+
+.screen.active {
+  display: block;
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(10px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+/* WELCOME SCREEN */
+.logo {
+  text-align: center;
+  margin-top: 40px;
+}
+
+.logo i {
+  font-size: 60px;
+  color: #4f86f7;
+}
+
+.logo h1 {
+  font-size: 28px;
+  margin-top: 10px;
+  font-weight: 700;
+  color: #333;
+}
+
+.tagline {
+  text-align: center;
+  margin: 20px 0;
+  font-size: 15px;
+  color: #666;
+}
+
+.btn {
+  display: block;
+  margin: 20px auto;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 30px;
+  background: #4f86f7;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: #3a6fe0;
+}
+
+.small-btn {
+  padding: 8px 16px;
+  font-size: 14px;
+}
+
+/* HEADER */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header h2 {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.back-btn {
+  background: none;
+  border: none;
+  font-size: 16px;
+  color: #4f86f7;
+  cursor: pointer;
+}
+
+/* MAIN MENU */
+.menu-grid {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.menu-item {
+  background: #f4f7fb;
+  padding: 20px;
+  border-radius: 15px;
+  text-align: center;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.menu-item:hover {
+  background: #e6edfc;
+}
+
+.menu-item i {
+  font-size: 28px;
+  color: #4f86f7;
+  margin-bottom: 10px;
+}
+
+.menu-item h3 {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* FLASHCARDS */
+.flashcard-container {
+  display: grid;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.flashcard {
+  perspective: 1000px;
+  cursor: pointer;
+  width: 100%;   /* keep consistent width */
+  height: 150px; /* fixed height so front & back don’t change spacing */
+  position: relative;
+}
+
+.flashcard-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+}
+
+.flashcard .front,
+.flashcard .back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 15px;
+  padding: 20px;
+  background: #e1e1e1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.flashcard .back {
+  transform: rotateY(180deg);
+}
+
+.flashcard.flipped .flashcard-inner {
+  transform: rotateY(180deg);
+}
+
+
+/* QUIZZES */
+.quiz-container {
+  margin-top: 20px;
+}
+
+.quiz-question {
+  background: #f4f7fb;
+  padding: 15px;
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+
+.quiz-question h3 {
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.options label {
+  display: block;
+  margin: 5px 0;
+  font-size: 14px;
+}
+
+.result {
+  margin-top: 8px;
+  font-weight: 600;
+}
+
+/* BUDGET TRACKER */
+.budget-form {
+  margin-top: 15px;
+}
+
+.budget-form input {
+  width: 100%;
+  padding: 10px;
+  margin: 6px 0 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.budget-summary {
+  margin-top: 20px;
+  background: #f4f7fb;
+  padding: 15px;
+  border-radius: 12px;
+}
+
+.chart {
+  display: flex;
+  height: 120px;
+  margin: 15px 0;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.bar {
+  flex: 1;
+  background: #ccc;
+  border-radius: 6px;
+}
+
+.income-bar {
+  background: #4f86f7;
+}
+
+.expense-bar {
+  background: #f76c6c;
+}
+
+/* SAVINGS */
+.goal-form input {
+  width: 100%;
+  padding: 10px;
+  margin: 6px 0 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.progress-container {
+  margin: 20px 0;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 20px;
+  background: #ddd;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #4f86f7;
+  width: 0%;
+  transition: width 0.5s ease-in-out;
+  border-radius: 10px;
+}
+
+.badges {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.badges span {
+  font-size: 22px;
+}
+
+/* TIPS */
+.tip-card {
+  background: #f4f7fb;
+  padding: 15px;
+  border-radius: 12px;
+  margin: 10px 0;
+  text-align: center;
+}
+
+.tip-card i {
+  font-size: 28px;
+  color: #4f86f7;
+  margin-bottom: 8px;
+}
+
+/* PROFILE */
+.profile-summary {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.avatar i {
+  font-size: 60px;
+  color: #4f86f7;
+}
+.avatar-img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%; /* makes it circular */
+  object-fit: cover;  /* crop nicely inside circle */
+  border: 3px solid #3c5c47; /* old money green border */
+  margin-bottom: 10px;
+}
+
+
+.stats {
+  margin: 20px 0;
+}
+
+.stat {
+  background: #f4f7fb;
+  padding: 12px;
+  border-radius: 10px;
+  margin: 8px 0;
+}
+
+.achievements {
+  margin-top: 15px;
+  background: #e6edfc;
+  padding: 15px;
+  border-radius: 12px;
+}
